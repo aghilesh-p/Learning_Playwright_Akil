@@ -1,0 +1,76 @@
+# Learning Playwright
+
+A small TypeScript project for learning browser automation with Playwright. The examples cover basic browser checks, browser and context lifecycle, multiple isolated browser contexts, and a Cricbuzz page smoke test.
+
+## Requirements
+
+- Node.js 20 or later
+- npm
+
+## Setup
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
+## Running the tests
+
+Run the Playwright Test suite:
+
+```bash
+npx playwright test
+```
+
+Run a specific test file:
+
+```bash
+npx playwright test tests/01_example.spec.ts
+npx playwright test tests/04_cricbuzz_verify.spec.ts
+```
+
+Open the HTML report after a run:
+
+```bash
+npx playwright show-report
+```
+
+The test runner uses Chromium by default. Some examples visit public websites, so they need an internet connection and can be affected by changes or availability of those sites.
+
+## Examples covered
+
+### `tests/01_example.spec.ts` — basic assertions and locators
+
+- Uses the `test` and `expect` APIs from `@playwright/test`.
+- Opens the Playwright website and checks that its title contains “Playwright”.
+- Finds a link by its accessible role and name, clicks it, then verifies that the Installation heading is visible.
+- Uses the `page` fixture provided by Playwright Test.
+
+### `tests/02_multiple_context.ts` — isolated browser contexts
+
+- Launches Chromium in headed mode (`headless: false`).
+- Creates separate admin and viewer browser contexts, each with its own page.
+- Opens the Cricbuzz login page in both contexts to demonstrate isolated sessions.
+- Closes each context and then the browser.
+
+This is a standalone API example, not a Playwright Test spec; its filename does not match the test runner’s default `*.spec.ts` / `*.test.ts` patterns.
+
+### `tests/03_normal_pw.ts` — direct browser API
+
+- Launches Chromium and creates a browser context and page directly.
+- Opens Cricbuzz and prints the page title.
+- Demonstrates explicitly closing the page, context, and browser.
+
+This is also a standalone example rather than a Playwright Test spec, so it is not included in the default `npx playwright test` run.
+
+### `tests/04_cricbuzz_verify.spec.ts` — page navigation smoke test
+
+- Uses the Playwright Test `page` fixture.
+- Navigates to the Cricbuzz homepage.
+- Demonstrates a basic smoke test; currently it does not make an assertion about the page.
+
+## Playwright configuration
+
+[`playwright.config.ts`](./playwright.config.ts) sets `tests/` as the test directory, enables parallel test files, uses the HTML reporter, and collects a trace on the first retry. CI runs use two retries and one worker; local runs use no retries. Chromium is the enabled browser project; Firefox, WebKit, mobile, and branded-browser projects are present as commented examples.
+
+The GitHub Actions workflow installs dependencies and Playwright browsers, runs `npx playwright test`, and uploads the HTML report.
