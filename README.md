@@ -41,15 +41,31 @@ The test runner uses Chromium by default. Several examples visit public websites
 
 ```text
 tests/
+  00_Tasks/
+    Codegen_task.spec.ts
   01_Chapter_Playwright_Basic/
     01_example.spec.ts
     02_multiple_context.ts
     03_normal_pw.ts
     04_cricbuzz_verify.spec.ts
-  02_Test_Annotations/
+  02_Playwright_Codegen/
+    05_tta_loginPage.spec.ts
 ```
 
 ## Examples covered
+
+### `tests/00_Tasks/Codegen_task.spec.ts` — generated login flow
+
+- Opens the TTA Cart demo application.
+- Fills the username and password fields.
+- Submits the login form.
+- Verifies that the `TTACart` heading is displayed after a successful login.
+
+### `tests/02_Playwright_Codegen/05_tta_loginPage.spec.ts` — login validation
+
+- Opens the TTA Cart demo application.
+- Attempts to log in with invalid credentials.
+- Verifies that the error message is visible and contains the expected text.
 
 ### `tests/01_Chapter_Playwright_Basic/01_example.spec.ts` — basic assertions and locators
 
