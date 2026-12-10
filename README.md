@@ -50,6 +50,9 @@ tests/
     04_cricbuzz_verify.spec.ts
   02_Playwright_Codegen/
     05_tta_loginPage.spec.ts
+  03_Test_Annotations/
+    06_TTA_Annotations.spec.ts
+    07_TTA_Describe.spec.ts
 ```
 
 ## Examples covered
@@ -96,6 +99,20 @@ This is also a standalone example rather than a Playwright Test spec, so it is n
 - Uses the Playwright Test `page` fixture.
 - Navigates to the Cricbuzz homepage.
 - Demonstrates a basic navigation test.
+
+### `tests/03_Test_Annotations/06_TTA_Annotations.spec.ts` — test annotations
+
+- Demonstrates `test.skip`, `test.only`, `test.fail`, `test.fixme`, and `test.slow`.
+- Shows how to conditionally mark a test as fixed for a specific browser.
+- Includes a focused example of the annotation APIs available in Playwright Test.
+
+Because this file uses `test.only`, only that test is selected when the file is run by itself. Remove or replace `test.only` when you want the complete suite to run.
+
+### `tests/03_Test_Annotations/07_TTA_Describe.spec.ts` — grouped tests
+
+- Groups TTA Cart login scenarios with `test.describe`.
+- Covers valid and invalid login credentials.
+- Uses `test.skip` to exclude the Cricbuzz news-page example.
 
 ## Playwright configuration
 
