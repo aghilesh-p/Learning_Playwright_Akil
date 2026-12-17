@@ -53,6 +53,8 @@ tests/
   03_Test_Annotations/
     06_TTA_Annotations.spec.ts
     07_TTA_Describe.spec.ts
+  04_BCP_Browser_BrowserContext_Page/
+    08_BCP_Example.spec.ts
 ```
 
 ## Examples covered
@@ -113,6 +115,16 @@ Because this file uses `test.only`, only that test is selected when the file is 
 - Groups TTA Cart login scenarios with `test.describe`.
 - Covers valid and invalid login credentials.
 - Uses `test.skip` to exclude the Cricbuzz news-page example.
+
+### `tests/04_BCP_Browser_BrowserContext_Page/08_BCP_Example.spec.ts` — browser, context, and page lifecycle
+
+- Launches Chromium in headed mode.
+- Creates a browser context and a new page within that context.
+- Opens the TTA Cart Playwright demo application.
+- Demonstrates the direct `Browser`, `BrowserContext`, and `Page` APIs.
+- Pauses for debugging, then closes the page, context, and browser.
+
+This standalone script uses `page.pause()`, so it is intended for local interactive debugging rather than the automated test suite.
 
 ## Playwright configuration
 
