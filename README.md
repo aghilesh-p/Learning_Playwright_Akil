@@ -107,8 +107,7 @@ This is also a standalone example rather than a Playwright Test spec, so it is n
 - Demonstrates `test.skip`, `test.only`, `test.fail`, `test.fixme`, and `test.slow`.
 - Shows how to conditionally mark a test as fixed for a specific browser.
 - Includes a focused example of the annotation APIs available in Playwright Test.
-
-Because this file uses `test.only`, only that test is selected when the file is run by itself. Remove or replace `test.only` when you want the complete suite to run.
+- The `test.only` example is commented out, so it does not exclude the rest of the suite during normal runs.
 
 ### `tests/03_Test_Annotations/07_TTA_Describe.spec.ts` — grouped tests
 

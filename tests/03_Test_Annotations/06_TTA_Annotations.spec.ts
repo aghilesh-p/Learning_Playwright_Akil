@@ -8,9 +8,9 @@ test.skip('checkout with paypal',async({page})=>{
     // never execute
 });
 
-test.only('login with valid credentials',async({page})=>{
+//test.only('login with valid credentials',async({page})=>{
     // only this test will execute
-});
+//});
 
 test.fail('login with invalid credentials',async({page})=>{
     // this test will fail
