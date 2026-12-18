@@ -119,14 +119,15 @@ This is also a standalone example rather than a Playwright Test spec, so it is n
 
 - Launches Chromium in headed mode.
 - Creates a browser context and a new page within that context.
-- Opens the TTA Cart Playwright demo application.
 - Demonstrates the direct `Browser`, `BrowserContext`, and `Page` APIs.
-- Pauses for debugging, then closes the page, context, and browser.
+- Defines a lifecycle flow that closes the page, context, and browser.
+- The TTA Cart navigation, page logging, and debug pause calls are currently commented out.
+- The `run()` call is currently commented out, so the standalone function does not execute automatically.
 
-This standalone script uses `page.pause()`, so it is intended for local interactive debugging rather than the automated test suite.
+This standalone script is intended for local browser lifecycle debugging rather than the automated test suite.
 
 ## Playwright configuration
 
-[`playwright.config.ts`](./playwright.config.ts) sets `tests/` as the test directory, enables parallel test files, uses the HTML reporter, and collects a trace on the first retry. CI runs use two retries and one worker; local runs use no retries. Chromium is the enabled browser project; Firefox, WebKit, mobile, and branded-browser projects are present as commented examples.
+[`playwright.config.ts`](./playwright.config.ts) sets `tests/` as the test directory, enables parallel test files, uses the HTML reporter, runs browsers in headed mode (`headless: false`), and collects a trace on the first retry. CI runs use two retries and one worker; local runs use no retries. Chromium is the enabled browser project; Firefox, WebKit, mobile, and branded-browser projects are present as commented examples.
 
 The GitHub Actions workflow installs dependencies and Playwright browsers, runs `npx playwright test`, and uploads the HTML report.

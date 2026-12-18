@@ -9,11 +9,11 @@ async function run() {
     console.log("Browser context is created successfully", context);
 
     let page: Page = await context.newPage();
-    console.log("New page is opened successfully", page);
+    //console.log("New page is opened successfully", page);
 
-    await page.goto("https://app.thetestingacademy.com/playwright/ttacart/");
+    //await page.goto("https://app.thetestingacademy.com/playwright/ttacart/");
     console.log("Page is navigated successfully");
-    page.pause();
+    //page.pause();
 
     await page.close();
     await context.close();
@@ -21,5 +21,4 @@ async function run() {
 
 }
 
-run();
 
