@@ -2,7 +2,7 @@ import { chromium, Browser, BrowserContext, Page } from "playwright";
 
 async function run() {
 
-    let browser: Browser = await chromium.launch({ headless: false });
+    let browser: Browser = await chromium.launch({ headless: true });
     console.log("Browser is launched successfully", browser);
 
     let context: BrowserContext = await browser.newContext();

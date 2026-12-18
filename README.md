@@ -117,7 +117,7 @@ This is also a standalone example rather than a Playwright Test spec, so it is n
 
 ### `tests/04_BCP_Browser_BrowserContext_Page/08_BCP_Example.spec.ts` — browser, context, and page lifecycle
 
-- Launches Chromium in headed mode.
+- Launches Chromium in headless mode.
 - Creates a browser context and a new page within that context.
 - Demonstrates the direct `Browser`, `BrowserContext`, and `Page` APIs.
 - Defines a lifecycle flow that closes the page, context, and browser.
@@ -128,6 +128,6 @@ This standalone script is intended for local browser lifecycle debugging rather 
 
 ## Playwright configuration
 
-[`playwright.config.ts`](./playwright.config.ts) sets `tests/` as the test directory, enables parallel test files, uses the HTML reporter, runs browsers in headed mode (`headless: false`), and collects a trace on the first retry. CI runs use two retries and one worker; local runs use no retries. Chromium is the enabled browser project; Firefox, WebKit, mobile, and branded-browser projects are present as commented examples.
+[`playwright.config.ts`](./playwright.config.ts) sets `tests/` as the test directory, enables parallel test files, uses the HTML reporter, and collects a trace on the first retry. The explicit headed-mode setting is commented out, and the browser lifecycle example launches Chromium in headless mode (`headless: true`). CI runs use two retries and one worker; local runs use no retries. Chromium is the enabled browser project; Firefox, WebKit, mobile, and branded-browser projects are present as commented examples.
 
 The GitHub Actions workflow installs dependencies and Playwright browsers, runs `npx playwright test`, and uploads the HTML report.
