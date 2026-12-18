@@ -12,9 +12,9 @@ test.skip('checkout with paypal',async({page})=>{
     // only this test will execute
 //});
 
-test.fail('login with invalid credentials',async({page})=>{
+//test.fail('login with invalid credentials',async({page})=>{
     // this test will fail
-});
+//});
 
 test.fixme('upload the file',async({page})=>{
     // this test is not ready yet, will be fixed in future - skipped
